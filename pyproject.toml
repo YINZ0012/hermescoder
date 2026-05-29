@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hermescoder"
+version = "0.1.0"
+description = "Minimal AI coding agent with Hermes-style memory. Works with any LLM."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Yin Zhiyun" },
+]
+keywords = ["ai", "agent", "coding", "cli", "llm", "hermes", "memory"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Terminals",
+]
+dependencies = [
+    "openai>=1.0",
+    "rich>=13.0",
+    "prompt_toolkit>=3.0",
+    "python-dotenv>=1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["hermescoder"]
+
+[project.optional-dependencies]
+litellm = ["litellm>=1.60.0,<2.0.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+hermescoder = "hermescoder.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/YINZ0012/Hermescoder"
+Repository = "https://github.com/YINZ0012/Hermescoder"
+Issues = "https://github.com/YINZ0012/Hermescoder/issues"
